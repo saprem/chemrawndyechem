@@ -120,7 +120,7 @@ const Customers = () => {
                 className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 relative"
               >
                 {/* Quote Icon */}
-                <div className="absolute top-6 right-6 text-6xl text-primary-100 font-serif">"</div>
+                <div className="absolute top-6 right-6 text-6xl text-primary-100 font-serif">&ldquo;</div>
 
                 {/* Content */}
                 <div className="relative z-10">
