@@ -156,7 +156,7 @@ export function summarise(transactions: Transaction[], asOf: Date = new Date()):
     if (interest > 0) s.overdueCount += 1;
   }
   (Object.keys(s) as (keyof LedgerSummary)[]).forEach((k) => {
-    if (typeof s[k] === 'number') (s[k] as number) = round2(s[k] as number);
+    s[k] = round2(s[k]);
   });
   s.count = transactions.length;
   s.inTransit = transactions.filter((t) => t.status === 'in_transit').length;
