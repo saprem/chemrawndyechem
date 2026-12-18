@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Plus, Pencil, Trash2, Search, BookText, Printer, Image as ImageIcon } from 'lucide-react';
+import { Plus, Pencil, Trash2, Search, BookOpen, Printer, Image as ImageIcon } from 'lucide-react';
 import { useStore } from '@/lib/store/StoreProvider';
 import { Bill, BillLineItem, TransactionType, PaymentStatus, UNITS, PAYMENT_STATUS_LABELS } from '@/lib/types';
 import { billTotal, lineAmount } from '@/lib/ledger';
@@ -59,7 +59,7 @@ export default function Billbook({ prefill }: { prefill?: BillPrefill }) {
 
       {filtered.length === 0 ? (
         <EmptyState
-          icon={<BookText className="w-12 h-12" />}
+          icon={<BookOpen className="w-12 h-12" />}
           title={bills.length === 0 ? 'No bills yet' : 'No bills match your search'}
           hint={bills.length === 0 ? 'Create invoices (sales) and record supplier bills (purchases) here.' : undefined}
         />

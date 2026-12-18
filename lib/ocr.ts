@@ -8,8 +8,6 @@
  * it pre-fills what it can read, and you confirm/correct before saving.
  */
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 const CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
 
 let loader: Promise<any> | null = null;

@@ -125,7 +125,7 @@ interface ZipEntry {
   offset: number;
 }
 
-function concat(chunks: Uint8Array[]): Uint8Array {
+function concat(chunks: Uint8Array[]): Uint8Array<ArrayBuffer> {
   let total = 0;
   for (const c of chunks) total += c.length;
   const out = new Uint8Array(total);
@@ -148,7 +148,7 @@ function le32(n: number): number[] {
 const DOS_TIME = 0;
 const DOS_DATE = ((2020 - 1980) << 9) | (1 << 5) | 1;
 
-function zip(files: { name: string; content: string }[]): Uint8Array {
+function zip(files: { name: string; content: string }[]): Uint8Array<ArrayBuffer> {
   const entries: ZipEntry[] = [];
   const localChunks: Uint8Array[] = [];
   let offset = 0;
@@ -221,7 +221,7 @@ function zip(files: { name: string; content: string }[]): Uint8Array {
 /* --------------------------- Public API ------------------------------- */
 
 /** Build the raw bytes of an .xlsx workbook. Pure — no DOM, usable in Node. */
-export function buildXlsx(sheets: SheetData[]): Uint8Array {
+export function buildXlsx(sheets: SheetData[]): Uint8Array<ArrayBuffer> {
   const used = new Set<string>();
   const safeSheets = sheets.map((s, i) => {
     let name = sanitizeSheetName(s.name, `Sheet${i + 1}`);

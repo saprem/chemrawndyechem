@@ -6,7 +6,7 @@ import {
   LayoutDashboard,
   ListOrdered,
   Users,
-  BookText,
+  BookOpen,
   ScanLine,
   Settings as SettingsIcon,
   LogOut,
@@ -34,7 +34,7 @@ const TABS: { id: TabId; label: string; icon: typeof LayoutDashboard }[] = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'ledger', label: 'Orders & Ledger', icon: ListOrdered },
   { id: 'parties', label: 'Parties', icon: Users },
-  { id: 'billbook', label: 'Billbook', icon: BookText },
+  { id: 'billbook', label: 'Billbook', icon: BookOpen },
   { id: 'scan', label: 'Scan Bill', icon: ScanLine },
   { id: 'settings', label: 'Settings', icon: SettingsIcon },
 ];

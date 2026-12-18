@@ -9,7 +9,7 @@ import {
   Truck,
   AlertTriangle,
   Percent,
-  ReceiptText,
+  Receipt,
 } from 'lucide-react';
 import { useStore } from '@/lib/store/StoreProvider';
 import { summarise, interestAccrued, outstanding, transactionTotal } from '@/lib/ledger';
@@ -134,7 +134,7 @@ export default function Dashboard({ onGoToLedger }: { onGoToLedger: () => void }
         <div className="bg-white border border-gray-200 rounded-xl p-5">
           <div className="flex items-center justify-between mb-3">
             <h3 className="font-semibold text-gray-900 flex items-center gap-2">
-              <ReceiptText className="w-4 h-4 text-primary-500" /> Recent entries
+              <Receipt className="w-4 h-4 text-primary-500" /> Recent entries
             </h3>
             <button onClick={onGoToLedger} className="text-sm text-primary-600 hover:underline">
               View all
