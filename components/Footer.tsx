@@ -1,24 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
+import { siteConfig } from '@/lib/siteConfig';
+import SocialLinks from './SocialLinks';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  const socialLinks = [
-    { name: 'Facebook', icon: Facebook, href: '#' },
-    { name: 'Twitter', icon: Twitter, href: '#' },
-    { name: 'LinkedIn', icon: Linkedin, href: '#' },
-    { name: 'Instagram', icon: Instagram, href: '#' },
-  ];
-
   const quickLinks = [
-    { name: 'About Us', href: '#about' },
+    { name: 'About Us', href: '#company' },
     { name: 'Products', href: '#products' },
     { name: 'Services', href: '#services' },
     { name: 'Customers', href: '#customers' },
-    { name: 'Compliances', href: '#compliances' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -62,14 +56,14 @@ const Footer = () => {
             </p>
             <div className="flex items-center space-x-3 mb-3">
               <Mail className="w-5 h-5 text-primary-400" />
-              <a href="mailto:info@chemrawndyechem.com" className="hover:text-white transition-colors">
-                info@chemrawndyechem.com
+              <a href={`mailto:${siteConfig.email}`} className="hover:text-white transition-colors">
+                {siteConfig.email}
               </a>
             </div>
             <div className="flex items-center space-x-3">
               <Phone className="w-5 h-5 text-primary-400" />
-              <a href="tel:+911234567890" className="hover:text-white transition-colors">
-                +91 123 456 7890
+              <a href={`tel:${siteConfig.phoneHref}`} className="hover:text-white transition-colors">
+                {siteConfig.phoneDisplay}
               </a>
             </div>
           </div>
@@ -125,23 +119,7 @@ const Footer = () => {
             <p className="text-gray-400 mb-6">
               Stay connected with us on social media for updates and industry insights.
             </p>
-            <div className="flex space-x-4">
-              {socialLinks.map((social) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gradient-to-r hover:from-primary-600 hover:to-accent-500 transition-all duration-300 transform hover:-translate-y-1"
-                    aria-label={social.name}
-                  >
-                    <Icon className="w-5 h-5" />
-                  </a>
-                );
-              })}
-            </div>
+            <SocialLinks variant="dark" />
           </div>
         </div>
       </div>

@@ -128,17 +128,14 @@ Based on research of leading chemical company websites (LG Chem, Formosa Plastic
 - Physical address
 - Business hours (detailed)
 
-#### Contact Form Features:
-- **Required Fields**: Name, Email, Phone, Message
-- **Optional Fields**: Company, Product Interest
-- **Validation**: Real-time error checking
-  - Email format validation
-  - Phone number format validation
-  - Required field checking
-- **Product Dropdown**: All product categories
-- **Loading State**: Spinner during submission
-- **Success State**: Confirmation message with checkmark
-- **Form Reset**: Auto-clears after 3 seconds
+#### Contact Form & Enquiry:
+- **Fields**: Name, Company, Email, Phone, Product Interest, Message
+- **Submits to WhatsApp**: composes a pre-filled message and opens WhatsApp — no server, no database to maintain
+- **Success State**: on-screen confirmation after sending
+- **Get Directions**: Google Maps link to the business address
+- **Social icons**: shown inline (config-driven)
+- **Product Enquiry Cart**: visitors can also add products across the site and send the whole list in one WhatsApp enquiry (see §11)
+- All contact details (phone, email, address, maps, social) are driven by `lib/siteConfig.ts`
 
 ### 10. Footer
 - **4-Column Layout**:
@@ -147,16 +144,108 @@ Based on research of leading chemical company websites (LG Chem, Formosa Plastic
   - Two office locations with full addresses
   - Social media links
 
-- **Social Media**: 4 platforms
-  - Facebook
-  - Twitter
-  - LinkedIn
-  - Instagram
-  - Animated hover effects
+- **Social Media** (config-driven via `siteConfig.social`):
+  - Facebook, Instagram, LinkedIn, Twitter/X, YouTube
+  - Paste a URL to show an icon; leave `""` to hide it
+  - Animated hover effects; shared with the Contact section
 
 - **Bottom Bar**:
   - Copyright notice
   - Legal links (Privacy, Terms, Quality Policy)
+
+## 🧰 Interactive & Business Tools (added)
+
+The project now has two layers: the **public marketing site** (sections 1–10) and
+a **private business back-office** at `/admin`. Everything business-specific is
+configured in one file — **`lib/siteConfig.ts`**.
+
+### 11. Product Enquiry Cart
+- "Add to enquiry" on every product; a live basket badge in the navbar
+- Slide-in **enquiry drawer** lists the selected products
+- Sends the whole list as one pre-filled **WhatsApp** message — no backend, no account
+- State managed by `EnquiryProvider` (React context)
+
+### 12. WhatsApp & Reach-Out
+- Floating **WhatsApp button** (bottom-right, every page)
+- Contact form **submits to WhatsApp** pre-filled instead of to a server
+- **Click-to-call**, **mailto**, and **Get Directions** (Google Maps) links
+- All from `siteConfig` (`whatsappNumber`, `phoneHref`, `email`, `address.mapsQuery`)
+
+### 13. Social Links (config-driven)
+- Facebook, Instagram, LinkedIn, Twitter/X, YouTube
+- Paste a URL in `siteConfig.social` to show an icon; `""` hides it
+- Shared `SocialLinks` component used in both Contact and Footer
+
+### 14. One-File Configuration — `lib/siteConfig.ts`
+- Company name, tagline, description
+- Contact details, address, business hours
+- Social URLs
+- Admin password (overridable via `NEXT_PUBLIC_ADMIN_PASSWORD`)
+- Currency (₹ / en-IN), financial-year start month (April), default interest rate
+
+---
+
+## 🔒 Admin Back-Office (`/admin`)
+
+A private, password-gated **Order & Sell/Purchase Book**. Excluded from search
+engines, linked from nowhere public, **not customer-facing**.
+
+### 15. Dashboard
+- Six headline cards: Total Sales, Total Purchases, Receivable, Payable, Interest Receivable, Interest Payable
+- Secondary stats: entries in transit, overdue count
+- **Needs attention** — most overdue bills by accrued interest
+- **Recent entries** list
+
+### 16. Ledger (the core)
+- One row per **order / sale / purchase**
+- Tracks: date, party, product, category, quantity + unit, rate, tax %, total, amount paid, **outstanding**, **accrued interest**, order status, payment status, payment deadline, bill no., notes
+- **Sale vs. purchase** direction, shown with arrows
+- **Filters**: free-text search, type, order status, payment status, party, **financial year**, **quarter**
+- **Export to Excel (.xlsx)** and **CSV**, honoring the active filters (e.g. "FY 2025-26 Q2 Sales")
+- Inline add / edit / delete with a live grand-total preview
+- Custom dependency-free `.xlsx` writer (ZIP + OpenXML + CRC32) — no extra npm packages
+
+### 17. Money math
+- **Total** = quantity × rate + tax %
+- **Outstanding** = total − amount paid (never negative)
+- **Interest** accrues only after the **payment deadline**, at a **% per month** (default 1.5%), pro-rated per day on a 30-day month; paid/cancelled rows accrue nothing
+- **Financial year** starts in April (configurable) → 10 May 2025 is FY 2025-26, Q1
+- _Example:_ 100 kg × ₹250 + 18% = ₹29,500; 60 days overdue @1.5%/mo = **₹885** interest
+
+### 18. Parties
+- Customers & suppliers: name, type, phone, email, **GSTIN**, address, notes
+- Reused across ledger and billbook; delete warns if transactions are linked
+
+### 19. Billbook (invoices)
+- Multi-line-item bills (product, HSN, qty, unit, rate, tax %) with live subtotal / tax / total
+- Auto-suggested bill numbers (configurable prefix)
+- **Print** → clean, self-contained printable invoice with your company header
+- Per-bill payment tracking
+
+### 20. Scan a Bill (beta)
+- Photograph or upload a paper bill (camera-ready on mobile)
+- Image downscaled in-browser; **on-device OCR** (Tesseract via CDN) reads the text
+- Attempts to extract **bill no., date, party, GSTIN, total** and pre-fills a new bill to review
+- The original photo is attached to the bill
+
+### 21. Storage — local *and* cloud
+- **This device (localStorage)** — default, zero setup
+- **Cloud (Supabase)** — shared across devices/people; paste project URL + anon key, run the provided SQL once, test the connection
+- Automatic **fallback to local** if cloud is selected but unconfigured
+- Switch any time in **Settings → Storage**
+
+### 22. Backup & Restore
+- **Export** all parties/transactions/bills to one JSON file
+- **Import** merges a backup back in
+- **Danger zone**: clear-all (double-confirmed)
+
+### 23. Security note
+- The `/admin` password is a lightweight **client-side gate** (it ships in the bundle) suitable for a small internal tool
+- For stronger protection, use **Supabase auth** (cloud mode) or host `/admin` behind platform access control
+
+> Full operator instructions for this back-office are in **`ADMIN_GUIDE.md`**.
+
+---
 
 ## 🎭 UI/UX Highlights
 

@@ -2,12 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, ShoppingCart } from 'lucide-react';
+import { useEnquiry } from './EnquiryProvider';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const { count, openDrawer } = useEnquiry();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,17 +27,17 @@ const Navbar = () => {
       href: '#products',
       hasDropdown: true,
       dropdownItems: [
-        { name: 'Pigments', href: '#products?category=pigments' },
-        { name: 'Dyes', href: '#products?category=dyes' },
-        { name: 'Colors', href: '#products?category=colors' },
-        { name: 'Specialty Chemicals', href: '#products?category=specialty-chemicals' },
+        { name: 'Pigments', href: '#products' },
+        { name: 'Dyes', href: '#products' },
+        { name: 'Colors', href: '#products' },
+        { name: 'Solvents', href: '#products' },
+        { name: 'Binders & Resins', href: '#products' },
+        { name: 'Specialty Chemicals', href: '#products' },
       ]
     },
-    { name: 'About Us', href: '#about' },
-    { name: 'Vision', href: '#vision' },
+    { name: 'About Us', href: '#company' },
     { name: 'Customers', href: '#customers' },
     { name: 'Services', href: '#services' },
-    { name: 'Compliances', href: '#compliances' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -101,21 +103,38 @@ const Navbar = () => {
             ))}
           </div>
 
-          {/* CTA Button */}
-          <Link
-            href="#contact"
-            className="hidden lg:block px-6 py-2.5 bg-gradient-to-r from-primary-600 to-accent-500 text-white font-medium rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200"
-          >
-            Get Quote
-          </Link>
+          {/* Right actions */}
+          <div className="flex items-center gap-2">
+            {/* Enquiry cart */}
+            <button
+              onClick={openDrawer}
+              className="relative p-2.5 text-gray-700 hover:text-primary-600 transition-colors"
+              aria-label="Open enquiry list"
+            >
+              <ShoppingCart className="w-6 h-6" />
+              {count > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 w-5 h-5 bg-accent-500 text-white text-xs font-bold rounded-full flex items-center justify-center">
+                  {count}
+                </span>
+              )}
+            </button>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 text-gray-700 hover:text-primary-600 transition-colors"
-          >
-            {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
+            {/* CTA Button */}
+            <Link
+              href="#contact"
+              className="hidden lg:block px-6 py-2.5 bg-gradient-to-r from-primary-600 to-accent-500 text-white font-medium rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200"
+            >
+              Get Quote
+            </Link>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="lg:hidden p-2 text-gray-700 hover:text-primary-600 transition-colors"
+            >
+              {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
